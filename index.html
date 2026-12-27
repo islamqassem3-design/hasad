@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>حصاد</title>
+<meta name="claude:search" content="حصاد: برنامج حسابات عربي للأراضي الزراعية والإنتاج الحيواني. تسجل فيه المصاريف والبيع والإنتاج ومواعيد الري لكل أرض أو إسطبل أو حظيرة، وتسجل الحيوانات بالراس، وتشوف مكسب أو خسارة كل مكان بتفاصيله، وفيه صلاحيات للمالك ومدخل البيانات والمتابع. الأماكن مرسومة كقطع أرض خضراء. Farm accounting app, crop and livestock expense tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حصاد"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#17482b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--sun:#ffd23f;--bg:#fff;--ink:#14261a;--mut:#56675a;--line:#d5dfd2;--soft:#edf4e8;--deep:#17482b;--loss:#b3261e;--gain:#1c6b3a;--btn:#17482b;--btni:#fff;--barc:#c98a1b;--inb:#8fa092;}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1a12;--ink:#eaf3e6;--mut:#a3b5a6;--line:#2b3d30;--soft:#17271c;--deep:#12351f;--loss:#ff9a8c;--gain:#8fd89f;--btn:#ffd23f;--btni:#14261a;--barc:#ffd23f;--inb:#566b5b;}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1a12;--ink:#eaf3e6;--mut:#a3b5a6;--line:#2b3d30;--soft:#17271c;--deep:#12351f;--loss:#ff9a8c;--gain:#8fd89f;--btn:#ffd23f;--btni:#14261a;--barc:#ffd23f;--inb:#566b5b;}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Alexandria,Tahoma,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.3}h3{font-size:17px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding-inline:16px}
+.n{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums}
+header{background:var(--deep);color:#fff}
+.top{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.top b{font-size:22px}.st{font-size:13px;margin-inline-start:auto;color:#d6e8d2}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:5}
+nav button{font-size:14px;padding:14px 4px;color:var(--mut)}nav [aria-current=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--gain)}
+#demo{background:var(--sun);color:#14261a;font-size:14px}#demo .w{display:flex;align-items:center;gap:12px;padding-block:4px}#demo button{text-decoration:underline;margin-inline-start:auto;flex:none}
+.sum{padding-block:14px 30px}.sum .big{font-size:clamp(27px,7.4vw,52px);font-weight:700;line-height:1.2}
+.sum .two{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px}.two b{font-size:20px;display:block}.two div>span{color:#d6e8d2;font-size:14px}
+.per{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center}.per button{padding:0 14px;border-radius:8px;font-size:14px;color:#fff;background:#ffffff1f}.per [aria-pressed=true]{background:var(--sun);color:#14261a;font-weight:700}
+.per input{background:#fff;color:#14261a;border:0;border-radius:8px;min-height:44px;padding:0 8px;color-scheme:light;width:150px}
+main{padding-block:22px;display:grid;gap:34px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.b{background:var(--btn);color:var(--btni);border-radius:10px;padding:8px 18px;font-weight:700}.g{border:1px solid var(--line);border-radius:10px;padding:8px 14px}.x{color:var(--loss)}
+.plots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px}
+.plot{text-align:start;padding:96px 0 0;display:block;width:100%;background-color:#5d9b48;overflow:hidden}
+.plot>span{display:block;background:var(--soft);padding:12px 14px;min-height:108px}
+.plot b{display:block;font-size:18px}.plot small{font-size:14px;color:var(--mut);display:block}.plot strong{font-size:18px}
+.c0{background-image:repeating-linear-gradient(100deg,#4a8a3a 0 9px,#76b356 9px 18px)}
+.c1{background-image:repeating-linear-gradient(74deg,#d9a92f 0 7px,#efc957 7px 14px)}
+.c2{background-image:radial-gradient(circle at 50% 50%,#2f6f35 0 34%,transparent 36%);background-size:22px 22px;background-color:#93bf68}
+.c3{background-image:repeating-linear-gradient(90deg,#69482f 0 5px,#8cba57 5px 19px)}
+.an{background-color:#cf9f68;background-image:linear-gradient(#7a4f2c 0 0),linear-gradient(#7a4f2c 0 0),repeating-linear-gradient(90deg,#5e3b1f 0 8px,transparent 8px 58px);background-size:100% 7px,100% 7px,100% 62px;background-position:0 38px,0 62px,0 26px;background-repeat:no-repeat}
+.gain{color:var(--gain)}.loss{color:var(--loss)}.mut{color:var(--mut);font-size:14px}
+details{border-top:1px solid var(--line)}summary{list-style:none;cursor:pointer;padding:12px 0;min-height:44px}summary::-webkit-details-marker{display:none}
+.r{display:flex;justify-content:space-between;gap:12px}.bar{height:10px;background:var(--soft);margin-top:6px}.bar i{display:block;height:100%;background:var(--barc)}
+.sub{background:var(--soft);padding:4px 14px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row>:first-child{flex:1}.row:first-child{border-top:0}
+.row button{flex:none}.row b{font-weight:500}
+.cols{display:grid;gap:34px}
+.empty{background:var(--soft);padding:32px 20px;text-align:center;display:grid;gap:14px;justify-items:center}
+.flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+input,select{width:100%;min-height:46px;border:1px solid var(--inb);border-radius:8px;padding:0 12px;background:var(--bg);font-size:16px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(480px,calc(100vw - 24px));max-height:92dvh;overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+form{display:grid;gap:12px}#fm .act{position:sticky;bottom:-20px;background:var(--bg);padding:10px 0 20px;margin-bottom:-20px}label{display:grid;gap:4px;font-size:14px;font-weight:500}.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.act{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.seg button{border:1px solid var(--line);border-radius:8px;font-size:14px}.seg [aria-pressed=true]{background:var(--btn);color:var(--btni);font-weight:700}
+#err{color:var(--loss);font-size:14px}#err:empty{display:none}
+#toast{position:fixed;inset:auto 16px 92px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 18px;display:flex;gap:14px;align-items:center;z-index:9}#toast button{font-weight:700;text-decoration:underline}
+[hidden]{display:none!important}
+body[data-role=entry] :is([data-a=place],[data-a=cat],[data-a=del],.own),body[data-role=view] :is([data-a=entry],[data-a=place],[data-a=cat],[data-a=del],[data-a=water],[data-a=done],[data-a=head]){display:none}
+nav{grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:1fr}
+.st{display:flex;align-items:center;gap:8px}.st select{width:auto;min-height:44px;background:#ffffff1f;color:#fff;border:0;font-size:14px}.st option{color:#14261a;background:#fff}.st button{color:#fff;text-decoration:underline;font-size:14px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 34px}.cmp .bar{background:none;height:auto;display:flex;align-items:center;gap:8px;font-size:14px}.cmp .bar i{height:14px;flex:none;min-width:2px}.cmp .bar .s{background:var(--gain)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .off{text-decoration:line-through;color:var(--mut)}
+.login{max-width:380px;margin:auto;width:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.w{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}header{padding-top:env(safe-area-inset-top)}
+input[type=date]{-webkit-appearance:none;appearance:none;text-align:start}input::-webkit-date-and-time-value{text-align:start}
+@media(max-width:799px){body{font-size:15px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}nav{padding-bottom:env(safe-area-inset-bottom)}nav button{font-size:13px;padding:13px 2px;white-space:nowrap}#toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+.top{padding-block:6px}.top b{font-size:20px}.sum{padding-block:8px 20px}h2{font-size:19px}.b,.g{padding:6px 14px;font-size:15px}.two b{font-size:18px}main{padding-block:18px;gap:28px}
+.per{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.per button{padding:0 2px;font-size:13px;white-space:nowrap}.per input{grid-column:span 2;width:100%}
+.plot{padding-top:58px}.plot>span{min-height:0;padding:10px 14px 12px}.plot b,.plot strong{font-size:17px}
+.an{background-size:100% 5px,100% 5px,100% 40px;background-position:0 18px,0 34px,0 10px}
+.row{gap:10px}.row strong{font-size:15px;text-align:end}.row .g{padding:6px 10px;font-size:14px}dialog{padding:16px}form{gap:10px}}
+@media print{:root,:root:not([data-theme=light]){color-scheme:light;--bg:#fff;--ink:#14261a;--mut:#56675a;--line:#d5dfd2;--soft:#edf4e8;--deep:#17482b;--loss:#b3261e;--gain:#1c6b3a;--btn:#17482b;--btni:#fff;--barc:#c98a1b;--inb:#8fa092;}nav,.act,.per,#demo,.st,.row button,.np,#toast,.hd button{display:none!important}header{background:none;color:#000}.two div>span{color:#333}body{padding:0}main{gap:18px}.row,details,.plot{break-inside:avoid}.bar i{print-color-adjust:exact}}
+@media(min-width:800px){body{padding-bottom:30px}nav{position:static;display:flex;background:none;border:0}nav button{color:#d6e8d2;padding:8px 16px;font-size:16px}nav [aria-current=true]{color:#fff;box-shadow:inset 0 -3px var(--sun)}.cols{grid-template-columns:3fr 2fr}#toast{bottom:24px}.plot{padding-top:130px}}
+</style></head><body>
+<div id="demo" hidden><div class="w"><span>ده مثال بأرقام تجريبية. ضيف وعدّل براحتك.</span><button data-a="demoOff">اقفل المثال وابدأ على نضيف</button></div></div>
+<header><div class="w"><div class="top"><b>حصاد</b>
+<nav id="nav"><button data-a="go" data-v="home">الحسابات</button><button data-a="go" data-v="log">الحركات</button><button data-a="go" data-v="water">الري</button><button data-a="go" data-v="cats">البنود</button><button data-a="go" data-v="users" id="nu" hidden>الفريق</button></nav>
+<span class="st"><span id="st" role="status">جاري الاتصال…</span><select id="role" aria-label="جرّب البرنامج كـ" hidden><option value="admin">صاحب الشغل</option><option value="entry">مدخل بيانات</option><option value="view">متابع</option></select><button id="out" data-a="out" hidden>خروج</button></span></div><div id="sum"></div></div></header>
+<main class="w" id="main"></main>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>{
+/* ربط قاعدة البيانات: الصق هنا إعدادات Firebase. طول ما هي null البرنامج بيشتغل للتجربة على الجهاز بس. */
+const FIREBASE=window.HASAD_FIREBASE||{apiKey:"AIzaSyDsK37B7WHzvKkXH_hZ5FrDV7BJYI-3DEc",authDomain:"allhasad.firebaseapp.com",projectId:"allhasad",storageBucket:"allhasad.firebasestorage.app",messagingSenderId:"392714289916",appId:"1:392714289916:web:2076bebfece538093b8d79"};
+/* العملة ووحدة المساحة: عدّل هنا بس */
+const CUR='ج.م',CURL='الجنيه',AREA='فدان',AREAL='الفدان';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL=['places','entries','water','cats','heads'],ROLE={admin:'صاحب الشغل',entry:'مدخل بيانات',view:'متابع',none:'لسه متفعلش'},T={out:'مصروف',in:'بيع / إيراد',prod:'إنتاج'};
+// البنود الثابتة: [الاسم، النوع، تبع إيه]
+const BASE=[['ري ومياه','out','land'],['سماد','out','land'],['تقاوي وشتلات','out','land'],['مبيدات','out','land'],['إيجار أرض','out','land'],['حرث ومعدات','out','land'],
+['أكل وعلف','out','animal'],['دكتور بيطري','out','animal'],['دواء وتحصينات','out','animal'],['شراء حيوانات','out','animal'],['اشتراك مهرجانات','out','animal'],['اشتراك مسابقات','out','animal'],
+['عمال يومية','out','all'],['مرتبات عمال','out','all'],['مشتريات','out','all'],['نقل','out','all'],['صيانة','out','all'],['مصاريف تانية','out','all'],
+['بيع محصول','in','land'],['تأجير أرض','in','land'],['بيع حيوانات','in','animal'],['بيع لبن','in','animal'],['جوايز','in','animal'],['إيراد تاني','in','all'],
+['محصول','prod','land'],['لبن','prod','animal'],['مواليد','prod','animal'],['صوف','prod','animal'],['سماد بلدي','prod','animal']].map(([name,type,kind],i)=>({id:'b'+i,name,type,kind,base:1}));
+let real={places:[],entries:[],water:[],cats:[],heads:[]},D=real,role='admin',user=null,users=[],fb=null,demo=false,view='home',place=null,per={k:'all',a:'',b:''},flt={q:'',p:'',t:''},form=null,mode='wait',db=null,shown=100;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date()),add=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n))};
+const fd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short',year:'numeric'})};
+const nf=v=>`<span class="n">${esc((+v||0).toLocaleString('en-US',{maximumFractionDigits:2}))}</span>`,mo=v=>nf(v)+' '+CUR;
+const num=s=>{s=String(s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/٫/g,'.').replace(/[٬,\s]/g,'');return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
+const sum=a=>a.reduce((s,e)=>s+Math.round((+e.amount||0)*100),0)/100;
+const cats=()=>BASE.concat(D.cats),cat=id=>cats().find(c=>c.id===id)?.name||'بند محذوف',pl=id=>D.places.find(p=>p.id===id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const inPer=e=>{const t=today();return per.k==='all'||(per.k==='y'?e.date.slice(0,4)===t.slice(0,4):per.k==='m'?e.date.slice(0,7)===t.slice(0,7):(!per.a||e.date>=per.a)&&(!per.b||e.date<=per.b))};
+const ents=p=>D.entries.filter(e=>(!p||e.place===p)&&inPer(e)).sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:(b.at||0)-(a.at||0));
+const tot=a=>{const o=sum(a.filter(e=>e.type==='out')),i=sum(a.filter(e=>e.type==='in'));return{o,i,r:Math.round((i-o)*100)/100}};
+const res=(r,c=1)=>r===0?'<span>متعادل</span>':`<span class="${c?(r>0?'gain':'loss'):''}">${r>0?'مكسب':'خسارة'} ${mo(Math.abs(r))}</span>`;
+
+/* ---------- الحفظ ---------- */
+async function save(col,id,data){
+  if(demo||mode==='local'){D[col]=D[col].filter(x=>x.id!==id).concat({...data,id});persist();render();return}
+  if(mode!=='online')throw Error('off');
+  await late(db.doc(col+'/'+id).set(data))}
+const late=p=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error('late')),12000))]);
+async function del(col,id){
+  if(demo||mode==='local'){D[col]=D[col].filter(x=>x.id!==id);persist();render();return}
+  if(mode!=='online')throw Error('off');
+  await late(db.doc(col+'/'+id).delete())}
+const persist=()=>{if(mode==='local')try{localStorage.setItem(demo?'hasad-demo':'hasad',JSON.stringify(D))}catch{}};
+const me=()=>user?user.uid:role,mine=()=>role==='entry'?D.entries.filter(e=>e.by===me()):D.entries;
+const why=()=>mode==='online'?'ماتحفظش. اتأكد من النت ومن إن عندك صلاحية تعديل.':'مش متصل، فمفيش حفظ دلوقتي. سجل دخولك وافتح الصفحة تاني.';
+const raw=({id,...d})=>d;
+let tt;function toast(m,undo){clearTimeout(tt);$('toast').hidden=false;$('toast').textContent=m;if(undo){const b=document.createElement('button');b.textContent='تراجع';b.onclick=async()=>{$('toast').hidden=true;try{await undo()}catch{toast(why())}};$('toast').append(b)}tt=setTimeout(()=>$('toast').hidden=true,undo?8000:3500)}
+function status(){document.body.dataset.role=role;$('role').hidden=!!FIREBASE;$('role').value=role;$('out').hidden=!user;$('nu').hidden=!(user&&role==='admin');$('nav').hidden=!!FIREBASE&&(!user||role==='none');$('st').textContent=demo?'مثال':user&&mode==='online'?user.name||user.email:{login:'',wait:'جاري الاتصال…',online:'محفوظ أونلاين',local:'تجربة على الجهاز ده بس',off:'غير متصل'}[mode]}
+async function connect(){
+  if(FIREBASE)return fire();
+  if(!window.claude?.use){mode='local';try{Object.assign(real,JSON.parse(localStorage.getItem('hasad')||'{}'));if(localStorage.getItem('hasad-on'))demoOn()}catch{}render();return}
+  const timer=setTimeout(()=>{if(mode==='wait'){mode='off';render()}},10000);
+  try{db=await claude.use('db')}catch{}
+  if(!db){clearTimeout(timer);mode='off';render();return}
+  const got=new Set;
+  for(const c of COL)db.collection(c).onSnapshot(s=>{real[c]=s.docs.map(d=>({...d.data(),id:d.id}));got.add(c);if(got.size===COL.length){clearTimeout(timer);mode='online'}render()},()=>{clearTimeout(timer);mode='off';render()})}
+
+/* ---------- الدخول بحسابات (Firebase) ---------- */
+async function fire(){
+  const u='https://www.gstatic.com/firebasejs/12.6.0/firebase-';
+  try{const[a,b,c]=window.HASAD_MODS||await Promise.all(['app','auth','firestore'].map(x=>import(u+x+'.js')));fb={...a,...b,...c}}catch{mode='off';render();return}
+  const app=fb.initializeApp(FIREBASE),fs=fb.getFirestore(app);fb.au=fb.getAuth(app);fb.au.languageCode='ar';let subs=[],prof;
+  const stop=()=>{subs.forEach(f=>f());subs=[]};
+  db={doc:p=>({set:d=>fb.setDoc(fb.doc(fs,p),d),delete:()=>fb.deleteDoc(fb.doc(fs,p))})};
+  const fail=()=>{mode='off';render()};
+  const listen=()=>{stop();for(const c of COL)real[c]=[];users=[];if(role==='none'){mode='online';render();return}
+    mode='wait';const got=new Set;
+    for(const c of COL){const r=fb.collection(fs,c),q=c==='entries'&&role==='entry'?fb.query(r,fb.where('by','==',user.uid)):r;
+      subs.push(fb.onSnapshot(q,s=>{real[c]=s.docs.map(d=>({...d.data(),id:d.id}));got.add(c);if(got.size===COL.length)mode='online';render()},fail))}
+    if(role==='admin')subs.push(fb.onSnapshot(fb.collection(fs,'users'),s=>{users=s.docs.map(d=>({...d.data(),id:d.id}));render()},fail))};
+  fb.onAuthStateChanged(fb.au,x=>{prof?.();stop();for(const c of COL)real[c]=[];users=[];place=null;if($('dlg').open)$('dlg').close();
+    if(!x){user=null;role='none';mode='login';render();return}
+    user={uid:x.uid,email:x.email,name:''};role='none';mode='wait';render();let first=true;
+    prof=fb.onSnapshot(fb.doc(fs,'users/'+x.uid),s=>{
+      if(!s.exists()){fb.setDoc(fb.doc(fs,'users/'+x.uid),{email:x.email,name:'',role:'none'}).catch(fail);return}
+      const d=s.data(),r=ROLE[d.role]?d.role:'none';user={...user,name:d.name||''};if(first||r!==role){first=false;role=r;view=r==='entry'?'log':'home';listen()}else render()},fail)})}
+const gate=()=>mode==='login'?`<form id="login" class="login"><h2>تسجيل الدخول</h2><label>الإيميل<input id="lm" type="email" autocomplete="username" dir="ltr" required></label><label>الباسورد<input id="lp" type="password" autocomplete="current-password" dir="ltr" required></label><p id="lerr" class="loss" role="alert"></p><button class="b">دخول</button><button type="button" class="g" data-a="forgot">أول مرة تدخل، أو نسيت الباسورد؟</button></form>`
+  :mode==='off'?'<div class="empty"><h2>مفيش اتصال</h2><p>اتأكد من النت وافتح الصفحة تاني.</p></div>':mode==='wait'?'<p class="mut">بنجيب البيانات…</p>':role==='none'?`<div class="empty"><h2>حسابك لسه متفعلش</h2><p>اطلب من صاحب الشغل يفعّل ${esc(user?.email)}.</p></div>`:'';
+
+/* ---------- الشاشات ---------- */
+const perBar=()=>`<div class="per">${[['all','كل الفترة'],['y','السنة دي'],['m','الشهر ده'],['c','من – إلى']].map(([k,l])=>`<button data-a="per" data-v="${k}" aria-pressed="${per.k===k}">${l}</button>`).join('')}${per.k==='c'?`<input type="date" id="pa" aria-label="من تاريخ" value="${esc(per.a)}"><input type="date" id="pb" aria-label="إلى تاريخ" value="${esc(per.b)}">`:''}</div>`;
+const line=(e,sp)=>`<div class="row"><div><b>${esc(cat(e.cat))}${sp?' · '+esc(pl(e.place)?.name):''}</b><div class="mut">${fd(e.date)}${e.type!=='prod'&&e.qty?' · '+nf(e.qty)+' '+esc(e.unit):''}${e.head?' · راس '+esc(hd(e.head)||'محذوف'):''}${e.party?' · '+esc(e.party):''}${e.note?' · '+esc(e.note):''}</div></div><strong class="${e.type==='in'?'gain':''}">${e.type==='prod'?nf(e.qty)+' '+esc(e.unit):(e.type==='in'?'+ ':'')+mo(e.amount)}</strong><button class="g" data-a="entry" data-id="${esc(e.id)}">تعديل</button></div>`;
+function group(a,key,name,sub){const m={};a.forEach(e=>(m[e[key]]??=[]).push(e));const g=Object.entries(m).map(([k,l])=>({k,l,s:sum(l)})).sort((x,y)=>y.s-x.s),mx=g[0]?.s||1;
+  return g.map(x=>`<details data-k="${esc(key+x.k)}"><summary><div class="r"><span>${esc(name(x.k))}</span><b>${mo(x.s)}</b></div><div class="bar"><i style="width:${x.s/mx*100}%"></i></div></summary><div class="sub">${sub(x.l)}</div></details>`).join('')||'<p class="mut">مفيش مصاريف في الفترة دي.</p>'}
+const byPlace=l=>{const m={};l.forEach(e=>(m[e.place]??=[]).push(e));return Object.entries(m).map(([p,x])=>`<div class="row"><span>${esc(pl(p)?.name)} <span class="mut">(${nf(x.length)} حركة)</span></span><b>${mo(sum(x))}</b></div>`).join('')};
+const waterRow=w=>{const late=!w.done&&w.date<today();return`<div class="row"><div><b>${esc(pl(w.place)?.name||'مكان محذوف')}</b><div class="mut ${late?'loss':''}">${fd(w.date)}${late?' · متأخر':w.date===today()&&!w.done?' · النهارده':''}${w.every?' · كل '+nf(w.every)+' يوم':''}${w.note?' · '+esc(w.note):''}</div></div>${w.done?'<span class="gain">تم الري</span>':`<button class="b" data-a="done" data-id="${esc(w.id)}">تم الري</button>`}<button class="g" data-a="water" data-id="${esc(w.id)}">تعديل</button></div>`};
+const due=p=>D.water.filter(w=>!w.done&&(!p||w.place===p)).sort((a,b)=>a.date<b.date?-1:1);
+const alive=p=>D.heads.filter(h=>h.place===p&&h.status==='in').length,HS={in:'موجود',sold:'اتباع',dead:'نفق'},hd=id=>D.heads.find(h=>h.id===id)?.tag;
+const heads=p=>{const a=D.heads.filter(h=>h.place===p.id).sort((x,y)=>(x.status!=='in')-(y.status!=='in')||String(x.tag).localeCompare(String(y.tag),'ar',{numeric:true}));return`<section><div class="hd"><h2>الحيوانات بالراس (${nf(alive(p.id))} موجود)</h2><button class="g" data-a="head" data-p="${esc(p.id)}">أضف رؤوس</button></div><div class="chips">${a.map(h=>`<button class="g ${h.status==='in'?'':'off'}" data-a="${role==='view'?'':'head'}" data-id="${esc(h.id)}" title="${HS[h.status]}">${esc(h.tag)}${h.status==='in'?'':' · '+HS[h.status]}</button>`).join('')||'<p class="mut">لسه مفيش رؤوس متسجلة.</p>'}</div>${role==='entry'?'':headMoney(p)}</section>`};
+const headMoney=p=>{const m={};ents(p.id).filter(e=>e.head&&e.type!=='prod').forEach(e=>(m[e.head]??=[]).push(e));const k=Object.keys(m);return k.length?`<h3 style="margin-top:18px">حساب كل راس</h3>${k.map(h=>{const t=tot(m[h]);return`<div class="row"><div><b>${esc(hd(h)||'راس محذوف')}</b><div class="mut">اتصرف ${mo(t.o)} · دخل ${mo(t.i)}</div></div><strong>${res(t.r)}</strong></div>`}).join('')}`:''};
+const compare=()=>{const g=D.places.map(p=>({p,...tot(ents(p.id))})),mx=Math.max(1,...g.flatMap(x=>[x.o,x.i]));return g.length>1?`<section><h2 style="margin-bottom:12px">مقارنة الأماكن</h2><div class="cmp">${g.sort((a,b)=>b.r-a.r).map(x=>`<div><b>${esc(x.p.name)}</b><div class="bar"><i style="width:${x.o/mx*50}%"></i>صرف ${nf(x.o)}</div><div class="bar"><i class="s" style="width:${x.i/mx*50}%"></i>دخل ${nf(x.i)}</div></div>`).join('')}</div></section>`:''};
+const prn=()=>window.claude?.use?'':'<button class="g np" data-a="print">اطبع / PDF</button>';
+const head=(t,a)=>`<div class="sum">${perBar()}<p>${t}</p><div class="big">${res(a.r,0)}</div><div class="two"><div><span>اتصرف</span><b>${mo(a.o)}</b></div><div><span>اتباع بـ</span><b>${mo(a.i)}</b></div></div></div>`;
+const V={
+users(){$('sum').innerHTML='';return`<section><div class="hd"><h2>الفريق</h2><button class="b" data-a="user">أضف مستخدم</button></div><p class="mut">اختار صلاحية كل شخص. لو حد ساب الشغل، خليه «لسه متفعلش» ومش هيشوف حاجة. مدخل البيانات بيشوف الحركات اللي سجلها هو بس، من غير أرباح.</p>${users.map(u=>`<div class="row"><div><b>${esc(u.name||u.email)}</b><div class="mut">${esc(u.email)}</div></div>${u.id===user?.uid?'<span>صاحب الشغل (إنت)</span>':`<select data-role-of="${esc(u.id)}" aria-label="صلاحية ${esc(u.email)}" style="width:170px">${Object.entries(ROLE).map(([k,l])=>`<option value="${k}" ${u.role===k?'selected':''}>${l}</option>`).join('')}</select>`}</div>`).join('')}</section>`},
+home(){
+  if(role==='entry'&&D.places.length){$('sum').innerHTML='';const p=place&&pl(place);
+    if(p)return`<div class="act"><button class="g" data-a="back">كل الأماكن</button><button class="b" data-a="entry" data-p="${esc(p.id)}">سجّل حركة</button></div><h2>${esc(p.name)}</h2>${p.kind==='animal'?heads(p):`<section><div class="hd"><h2>الري الجاي</h2><button class="g" data-a="water" data-p="${esc(p.id)}">ميعاد ري</button></div>${due(p.id).map(waterRow).join('')||'<p class="mut">مفيش مواعيد.</p>'}</section>`}`;
+    return`<section><div class="hd"><h2>الأماكن</h2><button class="b" data-a="entry">سجّل حركة</button></div><div class="plots">${D.places.slice().sort((x,y)=>(x.at||0)-(y.at||0)).map((p,i)=>`<button class="plot ${p.kind==='animal'?'an':'c'+i%4}" data-a="open" data-id="${esc(p.id)}"><span style="min-height:0"><b>${esc(p.name)}</b><small>${esc(info(p))}</small></span></button>`).join('')}</div></section>`}
+  if(!D.places.length){$('sum').innerHTML='';return mode==='wait'&&!demo?'<p class="mut">بنجيب البيانات…</p>':`<div class="empty"><h2>البرنامج فاضي وجاهز</h2><p>ابدأ بأول أرض أو إسطبل أو حظيرة، وبعدها سجّل مصاريفها وبيعها.</p><div class="act"><button class="b" data-a="place">أضف أول مكان</button>${FIREBASE?'':'<button class="g" data-a="demoOn">شوف مثال جاهز</button>'}</div></div>`}
+  const p=place&&pl(place),a=ents(p?.id),t=tot(a);
+  $('sum').innerHTML=head(p?esc(p.name):'كل الأماكن',t);
+  if(p){const pr={};a.filter(e=>e.type==='prod').forEach(e=>{const k=e.cat+'|'+e.unit;(pr[k]??={c:e.cat,u:e.unit,q:0}).q+=+e.qty});
+    const inc=a.filter(e=>e.type==='in');
+    return`<div class="act"><button class="g" data-a="back">كل الأماكن</button><button class="b" data-a="entry" data-p="${esc(p.id)}">سجّل حركة</button><button class="g" data-a="place" data-id="${esc(p.id)}">بيانات المكان</button>${prn()}</div>
+    <p class="mut">${esc(info(p))}${p.value?' · قيمة الأرض '+mo(p.value)+' (للعلم، مش داخلة في المكسب)':''}</p>
+    <div class="cols"><section><div class="hd"><h2>اتصرف على إيه</h2></div>${group(a.filter(e=>e.type==='out'),'cat',cat,l=>l.map(e=>line(e)).join(''))}</section>
+    <div class="cols" style="grid-template-columns:minmax(0,1fr);align-content:start"><section><div class="hd"><h2>الإنتاج</h2></div>${Object.values(pr).map(x=>`<div class="row"><span>${esc(cat(x.c))}</span><b>${nf(x.q)} ${esc(x.u)}</b></div>`).join('')||'<p class="mut">لسه مفيش إنتاج متسجل.</p>'}</section>
+    <section><div class="hd"><h2>البيع والإيراد</h2></div>${inc.map(e=>line(e)).join('')||'<p class="mut">لسه مفيش بيع متسجل.</p>'}</section>
+    ${p.kind==='animal'?heads(p):`<section><div class="hd"><h2>الري الجاي</h2><button class="g" data-a="water" data-p="${esc(p.id)}">ميعاد ري</button></div>${due(p.id).slice(0,3).map(waterRow).join('')||'<p class="mut">مفيش مواعيد.</p>'}</section>`}</div></div>`}
+  return`<section><div class="hd"><h2>الأماكن</h2><div class="act">${prn()}<button class="g" data-a="place">مكان جديد</button><button class="b" data-a="entry">سجّل حركة</button></div></div><div class="plots">${D.places.slice().sort((x,y)=>(x.at||0)-(y.at||0)).map((p,i)=>{const t=tot(ents(p.id));return`<button class="plot ${p.kind==='animal'?'an':'c'+i%4}" data-a="open" data-id="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${esc(info(p))}</small><strong>${t.o||t.i?res(t.r):'لسه مفيش حركات'}</strong></span></button>`}).join('')}</div></section>${compare()}
+  <div class="cols"><section><div class="hd"><h2>المصاريف حسب البند</h2><span class="mut">اضغط على البند يتقسم على الأماكن</span></div>${group(a.filter(e=>e.type==='out'),'cat',cat,byPlace)}</section><section><div class="hd"><h2>الري الجاي</h2><button class="g" data-a="go" data-v="water">كل المواعيد</button></div>${due().slice(0,4).map(waterRow).join('')||'<p class="mut">مفيش مواعيد ري.</p>'}</section></div>`},
+log(){$('sum').innerHTML='';return`<section><div class="hd"><h2>${role==='entry'?'الحركات اللي سجلتها':'كل الحركات'}</h2><button class="b" data-a="entry">سجّل حركة</button></div><div class="flt"><input id="q" type="search" placeholder="ابحث في البنود والملاحظات" aria-label="بحث" value="${esc(flt.q)}"><select id="fp" aria-label="المكان"><option value="">كل الأماكن</option>${D.places.map(p=>`<option value="${esc(p.id)}" ${flt.p===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select><select id="ft" aria-label="النوع"><option value="">كل الأنواع</option>${Object.entries(T).map(([k,l])=>`<option value="${k}" ${flt.t===k?'selected':''}>${l}</option>`).join('')}</select></div><div id="list">${list()}</div></section>`},
+water(){$('sum').innerHTML='';const d=D.water.filter(w=>w.done).sort((a,b)=>a.date<b.date?1:-1).slice(0,20);return`<section><div class="hd"><h2>مواعيد الري</h2><button class="b" data-a="water">ميعاد جديد</button></div>${due().map(waterRow).join('')||'<p class="mut">مفيش مواعيد جاية.</p>'}</section>${d.length?`<section><div class="hd"><h2>اللي تم</h2></div>${d.map(waterRow).join('')}</section>`:''}`},
+cats(){$('sum').innerHTML='';const k={land:'أراضي',animal:'حيوانات',all:'الكل'};return`<section><div class="hd"><h2>البنود</h2><button class="b" data-a="cat">بند جديد</button></div><p class="mut">كل حركة بتختار بندها من القايمة دي، عشان نفس البند مايتكتبش بكذا اسم.</p></section><div class="plots" style="gap:28px">${Object.entries(T).map(([t,l])=>`<section><h3>${l}</h3>${cats().filter(c=>c.type===t).map(c=>`<div class="row"><span>${esc(c.name)} <span class="mut">${k[c.kind]||''}</span></span>${c.base?'':`<button class="g" data-a="cat" data-id="${esc(c.id)}">تعديل</button>`}</div>`).join('')}</section>`).join('')}</div>${window.claude?.use||role!=='admin'?'':`<section><h2>نسخة احتياطية</h2><p class="mut">ملف فيه كل البيانات، خليه عندك.</p><div class="act" style="margin-top:10px"><button class="b" data-a="backup">نزّل نسخة</button>${mode==='local'&&!demo?'<label class="g" style="cursor:pointer;display:flex;align-items:center">رجّع نسخة<input id="rst" type="file" accept=".json" style="position:absolute;opacity:0;width:1px;min-height:1px"></label>':''}</div></section>`}`}};
+const info=p=>[p.sub,p.kind==='animal'?(alive(p.id)?alive(p.id)+' راس':''):p.size?p.size+' '+AREA:''].filter(Boolean).join(' · ')||(p.kind==='animal'?'إنتاج حيواني':'أرض زراعية');
+function list(){const q=flt.q.trim(),a=mine().filter(e=>(!flt.p||e.place===flt.p)&&(!flt.t||e.type===flt.t)&&(!q||[cat(e.cat),pl(e.place)?.name,e.note,e.party,hd(e.head)].join(' ').includes(q))).sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:(b.at||0)-(a.at||0));
+  return(a.slice(0,shown).map(e=>line(e,1)).join('')||'<p class="mut">مفيش حركات هنا.</p>')+(a.length>shown?'<button class="g" data-a="more">اعرض أكتر</button>':'')}
+function render(){status();$('demo').hidden=!demo;for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.v===view);
+  const gt=FIREBASE&&gate();if(gt){$('sum').innerHTML='';if(!(mode==='login'&&$('login')))$('main').innerHTML=gt;return}
+  if(role!=='admin'&&(view==='cats'||view==='users')||view==='users'&&!user)view='home';
+  $('nav').querySelector('[data-v=cats]').hidden=role!=='admin';$('nav').querySelector('[data-v=home]').textContent=role==='entry'?'الأماكن':'الحسابات';
+  for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.v===view);
+  if(place&&!pl(place))place=null;
+  if(view==='log'&&document.activeElement?.id==='q'&&$('list')){$('list').innerHTML=list();return}
+  const op=[...document.querySelectorAll('#main details[open]')].map(d=>d.dataset.k);
+  $('main').innerHTML=V[view]();document.querySelectorAll('#main details').forEach(d=>{if(op.includes(d.dataset.k))d.open=true})}
+
+/* ---------- النماذج ---------- */
+const sel=(id,l,o,v)=>`<label>${l}<select id="${id}">${o.map(([k,n])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+const inp=(id,l,v,x='')=>`<label>${l}<input id="${id}" value="${esc(v)}" ${x}></label>`,dec='inputmode="decimal" autocomplete="off"';
+const UN=['أردب','طن','كيلو','قنطار','لتر','راس','شيكارة','عامل','يوم'];
+const F={
+entry:{col:'entries',t:'حركة',body(v){const p=pl(v.place)||D.places[0],cs=cats().filter(c=>c.type===v.type&&(c.kind==='all'||c.kind===p.kind)),pd=v.type==='prod';
+  return`<div class="seg">${Object.entries(T).map(([k,l])=>`<button type="button" data-a="type" data-v="${k}" aria-pressed="${v.type===k}">${l}</button>`).join('')}</div>${sel('place','المكان',D.places.map(p=>[p.id,p.name]),p.id)}${sel('cat','البند',cs.map(c=>[c.id,c.name]),v.cat)}${p.kind==='animal'?sel('head','على أنهي راس',[['','المكان كله'],...D.heads.filter(h=>h.place===p.id&&(h.status==='in'||h.id===v.head)).map(h=>[h.id,h.tag])],v.head):''}${pd?'':inp('amount','المبلغ ب'+CURL,v.amount,dec)}<div class="f2">${inp('qty',pd?'الكمية':'الكمية (اختياري)',v.qty,dec)}${sel('unit','الوحدة',UN.map(u=>[u,u]),v.unit)}</div>${inp('date','التاريخ',v.date||today(),'type="date"')}${pd?'':inp('party',v.type==='in'?'المشتري (اختياري)':'اتدفع لمين (اختياري)',v.party)}${inp('note','ملاحظة (اختياري)',v.note)}`},
+  read(v){const pd=v.type==='prod',a=pd?0:num(v.amount),q=v.qty?num(v.qty):0;if(!pd&&!(a>0))return'اكتب المبلغ بالأرقام.';if(isNaN(q)||pd&&!(q>0))return'اكتب الكمية بالأرقام.';if(!v.cat)return'اختار البند.';if(!v.date)return'اختار التاريخ.';return{type:v.type,place:v.place,cat:v.cat,amount:Math.round(a*100)/100,qty:q,unit:v.unit,date:v.date,head:pl(v.place)?.kind==='animal'?v.head||'':'',party:pd?'':(v.party||'').trim(),note:(v.note||'').trim()}}},
+place:{col:'places',t:'مكان',body:v=>`${sel('kind','النوع',[['land','أرض زراعية'],['animal','إنتاج حيواني (إسطبل / حظيرة)']],v.kind)}${inp('name','الاسم',v.name)}${v.kind==='animal'?sel('sub','نوع الحيوان',['أبقار','خيول','ماعز','أغنام','تاني'].map(x=>[x,x]),v.sub):inp('sub','المحصول (اختياري)',v.sub)+inp('size','المساحة ب'+AREAL+' (اختياري)',v.size,dec)+inp('value','قيمة الأرض ب'+CURL+' (اختياري)',v.value,dec)}`,
+  read(v){const s=v.kind==='land'&&v.size?num(v.size):0,l=v.kind==='land'&&v.value?num(v.value):0;if(!v.name?.trim())return'اكتب اسم المكان.';if(isNaN(s)||isNaN(l))return'اكتب المساحة والقيمة بالأرقام.';return{kind:v.kind,name:v.name.trim(),sub:(v.sub||'').trim(),size:s,value:l}},
+  block:id=>D.entries.some(e=>e.place===id)||D.water.some(w=>w.place===id)||D.heads.some(h=>h.place===id)?'المكان عليه حركات أو مواعيد ري أو حيوانات. امسحها الأول عشان الحسابات ماتضيعش.':''},
+water:{col:'water',t:'ميعاد ري',body:v=>`${sel('place','الأرض',D.places.filter(p=>p.kind==='land').map(p=>[p.id,p.name]),v.place)}${inp('date','التاريخ',v.date||today(),'type="date"')}${inp('every','يتكرر كل كام يوم (اختياري)',v.every,dec)}${inp('note','ملاحظة (اختياري)',v.note)}`,
+  read(v){const e=v.every?num(v.every):0;if(!Number.isInteger(e))return'اكتب عدد الأيام رقم صحيح.';if(!v.date)return'اختار التاريخ.';return{place:v.place,date:v.date,every:e,note:(v.note||'').trim(),done:!!v.done}}},
+head:{col:'heads',t:'راس',body:v=>`${sel('place','المكان',D.places.filter(p=>p.kind==='animal').map(p=>[p.id,p.name]),v.place)}${inp('tag',form.id?'الرقم أو الاسم':'الرقم أو الاسم (لو أكتر من راس هيترقموا لوحدهم)',v.tag)}${form.id?sel('status','الحالة',Object.entries(HS),v.status):inp('count','العدد',v.count,dec)}${inp('date','تاريخ الدخول',v.date||today(),'type="date"')}${inp('note','ملاحظة (اختياري)',v.note)}`,
+  read(v){const t=(v.tag||'').trim(),n=form.id?1:num(v.count);if(!t)return'اكتب رقم أو اسم.';if(!Number.isInteger(n)||n<1||n>100)return'العدد من 1 لحد 100.';if(!v.date)return'اختار التاريخ.';const tags=n===1?[t]:Array.from({length:n},(_,i)=>t+' '+(i+1));const d=tags.find(x=>D.heads.some(h=>h.id!==form.id&&h.place===v.place&&h.tag===x&&!(form.done||[]).includes(h.id)));if(d)return'«'+d+'» متسجل قبل كده في المكان ده.';form.tags=tags;return{place:v.place,tag:t,status:v.status||'in',date:v.date,note:(v.note||'').trim()}},
+  block:id=>D.entries.some(e=>e.head===id)?'الراس عليه حركات. غيّر حالته بدل المسح.':''},
+user:{col:'users',t:'مستخدم',body:v=>`${inp('name','الاسم',v.name)}${inp('email','الإيميل',v.email,'type="email" dir="ltr" autocomplete="off"')}${sel('ur','الصلاحية',Object.entries(ROLE).filter(x=>x[0]!=='none'),v.ur)}<p class="mut">هيوصله إيميل يختار منه الباسورد بتاعه.</p>`,
+  read(v){const e=(v.email||'').trim().toLowerCase();if(!v.name?.trim())return'اكتب الاسم.';if(!/^\S+@\S+\.\S+$/.test(e))return'اكتب إيميل صحيح.';if(users.some(u=>u.email===e))return'الإيميل ده متضاف قبل كده.';return{name:v.name.trim(),email:e,role:v.ur}}},
+cat:{col:'cats',t:'بند',body:v=>`${inp('name','اسم البند',v.name)}${v.used?'':sel('type','النوع',Object.entries(T),v.type)+sel('kind','تبع',[['all','الكل'],['land','الأراضي'],['animal','الحيوانات']],v.kind)}`,
+  read(v){const n=(v.name||'').trim();if(!n)return'اكتب اسم البند.';if(cats().some(c=>c.id!==form.id&&c.type===v.type&&c.name===n))return'البند ده موجود قبل كده.';return{name:n,type:v.type,kind:v.kind}},
+  block:id=>D.entries.some(e=>e.cat===id)?'البند مستخدم في حركات متسجلة، فمينفعش يتمسح.':''}};
+function pull(){if(form)for(const e of $('dlg').querySelectorAll('input,select'))form.v[e.id]=e.value}
+function draw(){const f=F[form.k];$('dlg').innerHTML=`<form id="fm" novalidate><h2>${form.id?'تعديل '+f.t:({entry:'سجّل حركة',place:'مكان جديد',water:'ميعاد ري جديد',head:'أضف رؤوس',cat:'بند جديد',user:'أضف مستخدم'})[form.k]}</h2>${f.body(form.v)}<p id="err" role="alert"></p><div class="act"><button class="b" id="ok">حفظ</button><button type="button" class="g" data-a="close">إلغاء</button>${form.id?'<button type="button" class="g x" data-a="del">مسح</button>':''}</div></form>`;if(!$('dlg').open)$('dlg').showModal();pull()}
+function open(k,id,v){const old=id&&D[F[k].col].find(x=>x.id===id);form={k,nid:uid(),id:old?id:null,v:old?{...old}:v};if(old)for(const n of['qty','size','value','every'])if(!form.v[n])form.v[n]='';if(k==='cat'&&old)form.v.used=D.entries.some(e=>e.cat===id);draw()}
+$('dlg').addEventListener('close',()=>{form=null});
+$('dlg').addEventListener('change',e=>{pull();if(form&&(form.k==='entry'&&e.target.id==='place'&&!(form.v.head='')||form.k==='place'&&e.target.id==='kind')){if(form.k==='place')form.v.sub='';draw()}});
+$('dlg').addEventListener('input',pull);
+$('dlg').addEventListener('submit',async e=>{e.preventDefault();pull();const f=F[form.k],r=f.read(form.v);if(typeof r==='string'){$('err').textContent=r;return}
+  const fm=form,id=form.id||form.nid,old=form.id&&D[f.col].find(x=>x.id===id);r.at=old?.at||Date.now();if(f.col==='entries')r.by=old?old.by||'':me();$('ok').disabled=true;
+  if(fm.k==='user'){try{const sent=await addUser(r);if(form===fm)$('dlg').close();toast(sent?'اتضاف، وبعتناله إيميل يختار الباسورد':'اتضاف. خليه يدوس «نسيت الباسورد» في شاشة الدخول')}catch(x){if($('ok')){$('ok').disabled=false;$('err').textContent=/already-in-use/.test(x.code)?'الإيميل ده ليه حساب. خليه يدخل مرة وهيظهر هنا تختار صلاحيته.':why()}}return}
+  try{if(fm.k==='head'&&!fm.id){fm.done=fm.tags.map((_,i)=>id+'-'+i);await Promise.all(fm.tags.map((t,i)=>save('heads',id+'-'+i,{...r,tag:t})))}else await save(f.col,id,r);const m=f.col==='entries'?await track(old,r):'';if(form===fm)$('dlg').close();toast('اتحفظ'+m)}catch{if($('ok')){$('ok').disabled=false;$('err').textContent=why()}}});
+// بيع راس بيغير حالته، ومسح البيع بيرجعه
+const sold=e=>e&&e.head&&e.type==='in'&&cat(e.cat)==='بيع حيوانات'?e.head:'';
+async function track(o,n){const a=sold(o),b=sold(n);if(a===b)return'';const st=async(id,status)=>{const h=D.heads.find(x=>x.id===id);if(h)await save('heads',id,{...raw(h),status})};if(a)await st(a,'in');if(b)await st(b,'sold');return b?'، والراس بقى «اتباع»':''}
+function demoOn(){let d;try{d=JSON.parse(localStorage.getItem('hasad-demo'))}catch{}demo=true;D=d?.heads?d:sample();try{localStorage.setItem('hasad-on','1')}catch{}}
+// حساب جديد من غير ما صاحب الشغل يخرج من حسابه
+async function addUser(r){const ap=fb.initializeApp(FIREBASE,'add'+Date.now()),au=fb.getAuth(ap);let id;
+  try{const pw=[...crypto.getRandomValues(new Uint8Array(18))].map(b=>b.toString(16).padStart(2,'0')).join('')+'aA1!';id=(await fb.createUserWithEmailAndPassword(au,r.email,pw)).user.uid;await late(fb.setDoc(fb.doc(fb.getFirestore(ap),'users/'+id),{email:r.email,name:r.name,role:'none'}))}finally{fb.signOut(au).catch(()=>{}).then(()=>fb.deleteApp(ap)).catch(()=>{})}
+  await save('users',id,{email:r.email,name:r.name,role:r.role});
+  try{await fb.sendPasswordResetEmail(fb.au,r.email);return true}catch{return false}}
+const A={
+user(){open('user',null,{ur:'entry'})},
+async forgot(b){const m=$('lm').value.trim(),o=$('lerr');if(!m){o.textContent='اكتب إيميلك فوق الأول.';return}b.disabled=true;try{await fb.sendPasswordResetEmail(fb.au,m);o.textContent='لو الإيميل متسجل، هيوصلك لينك تختار منه الباسورد. بص كمان في الـSpam.'}catch(x){o.textContent=/network/.test(x.code)?'مفيش نت.':/invalid-email/.test(x.code)?'الإيميل مش مكتوب صح.':'مابعتناش الإيميل. جرّب بعد شوية.'}b.disabled=false},
+print(){document.querySelectorAll('#main details').forEach(d=>d.open=true);print()},out(){fb.signOut(fb.au)},
+head(b){open('head',b.dataset.id,{place:b.dataset.p,count:'1',status:'in'})},
+backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='hasad-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
+go(b){view=b.dataset.v;place=null;if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);render();scrollTo(0,0)},
+per(b){per.k=b.dataset.v;render()},open(b){place=b.dataset.id;render();scrollTo(0,0)},back(){place=null;render()},more(){shown+=100;$('list').innerHTML=list()},
+entry(b){if(!D.places.length){toast('أضف مكان الأول.');return}open('entry',b.dataset.id,{type:'out',place:b.dataset.p||D.places[0].id,unit:'كيلو'})},
+place(b){open('place',b.dataset.id,{kind:'land'})},cat(b){open('cat',b.dataset.id,{type:'out',kind:'all'})},
+water(b){const l=D.places.find(p=>p.kind==='land');if(!l){toast('أضف أرض زراعية الأول.');return}open('water',b.dataset.id,{place:b.dataset.p||l.id})},
+type(b){pull();form.v.type=b.dataset.v;form.v.cat='';draw()},close(){$('dlg').close()},
+async del(){const f=F[form.k],id=form.id,m=f.block?.(id);if(m){$('err').textContent=m;return}const o=D[f.col].find(x=>x.id===id);try{await del(f.col,id);const en=f.col==='entries';if(en)await track(o,null);$('dlg').close();toast('اتمسح',async()=>{await save(f.col,id,raw(o));if(en)await track(null,o)})}catch{$('err').textContent=why()}},
+async done(b){const w=D.water.find(x=>x.id===b.dataset.id),nx=w.id.split('-')[0]+'-'+uid();b.disabled=true;try{await save('water',w.id,{...raw(w),done:true});if(w.every)await save('water',nx,{...raw(w),done:false,date:add(today(),w.every)});toast(w.every?'اتسجل، والميعاد الجاي اتضاف':'اتسجل',async()=>{await save('water',w.id,raw(w));if(w.every)await del('water',nx)})}catch{b.disabled=false;toast(why())}},
+demoOn(){demoOn();per.k='all';view='home';render()},demoOff(){demo=false;D=real;try{localStorage.removeItem('hasad-on')}catch{}place=null;view='home';render()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a]?.(b)});
+document.addEventListener('input',e=>{if(e.target.id==='q'){flt.q=e.target.value;$('list').innerHTML=list()}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='login')return;e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('lerr').textContent='';try{await fb.signInWithEmailAndPassword(fb.au,$('lm').value.trim(),$('lp').value)}catch(x){$('lerr').textContent=/network/.test(x.code)?'مفيش نت.':/too-many/.test(x.code)?'محاولات كتير. استنى شوية وجرّب تاني.':'الإيميل أو الباسورد غلط.';b.disabled=false}});
+document.addEventListener('change',async e=>{const i=e.target.id,v=e.target.value;if(i==='role'){role=v;place=null;view='home';render()}
+  const ro=e.target.dataset.roleOf;if(ro){const u=users.find(x=>x.id===ro);try{await save('users',ro,{...raw(u),role:v});toast('اتغيرت الصلاحية')}catch{toast(why());render()}}
+  if(i==='rst'&&e.target.files[0]){try{const d=JSON.parse(await e.target.files[0].text());if(!COL.every(c=>Array.isArray(d[c])&&d[c].every(x=>typeof x.id==='string'))||!d.entries.every(x=>typeof x.date==='string'&&T[x.type]))throw 0;const o=real;real=D=d;persist();render();toast('النسخة رجعت',()=>{real=D=o;persist();render()})}catch{toast('الملف ده مش نسخة من حصاد.')}}if(i==='fp'||i==='ft'){flt[i[1]]=v;$('list').innerHTML=list()}if(i==='pa'||i==='pb'){per[i[1]]=v;render()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==view){view=h;place=null;render()}});
+function sample(){const t=today(),c=n=>BASE.find(b=>b.name===n),e=(place,n,amount,d,x={})=>({id:uid(),by:'admin',head:'',type:c(n).type,cat:c(n).id,place,amount,date:add(t,-d),qty:0,unit:'كيلو',party:'',note:'',at:0,...x});
+  return{cats:[],heads:['عنتر','الأدهم','برق','ليل','شهد','نسمة'].map((x,i)=>({id:'h'+i,place:'p3',tag:x,status:'in',date:add(t,-200),note:'',at:i})).concat(Array.from({length:20},(_,i)=>({id:'g'+i,place:'p4',tag:'غنم '+(i+1),status:i>16?'sold':'in',date:add(t,-90),note:'',at:i}))),places:[{id:'p1',kind:'land',name:'أرض البحر',sub:'قمح',size:5,value:4500000,at:1},{id:'p2',kind:'land',name:'أرض الترعة',sub:'بطاطس',size:3,value:0,at:2},{id:'p3',kind:'animal',name:'إسطبل الخيول',sub:'خيول',at:3},{id:'p4',kind:'animal',name:'حظيرة الأغنام',sub:'أغنام',at:4}],
+  entries:[e('p1','تقاوي وشتلات',9000,150),e('p1','سماد',14500,120,{qty:20,unit:'شيكارة'}),e('p1','عمال يومية',6000,95,{qty:20,unit:'عامل',note:'عزيق'}),e('p1','عمال يومية',7500,20,{qty:25,unit:'عامل',note:'حصاد'}),e('p1','ري ومياه',3200,60),e('p1','محصول',0,18,{qty:90,unit:'أردب'}),e('p1','بيع محصول',171000,12,{qty:90,unit:'أردب'}),
+  e('p2','إيجار أرض',45000,140),e('p2','تقاوي وشتلات',38000,110),e('p2','مبيدات',8200,70),e('p2','عمال يومية',9600,30,{note:'تقليع'}),e('p2','محصول',0,25,{qty:24,unit:'طن'}),e('p2','بيع محصول',84000,22,{qty:14,unit:'طن',note:'الباقي في المخزن'}),
+  e('p3','أكل وعلف',36000,40),e('p3','دكتور بيطري',4500,33,{head:'h2',by:'entry'}),e('p3','دواء وتحصينات',2800,33,{head:'h2',by:'entry'}),e('p3','اشتراك مسابقات',6000,15),e('p3','جوايز',20000,8,{head:'h0'}),e('p4','أكل وعلف',22000,45),e('p4','مرتبات عمال',12000,30),e('p4','مواليد',0,28,{qty:11,unit:'راس'}),e('p4','بيع حيوانات',27000,10,{qty:3,unit:'راس'})],
+  water:[{id:'w1',place:'p1',date:add(t,-1),every:14,note:'',done:false},{id:'w2',place:'p2',date:add(t,2),every:7,note:'',done:false},{id:'w3',place:'p2',date:add(t,-5),every:0,note:'',done:true}]}}
+const start=d=>{if(d?.view){({view,place,per,flt}=d);if(d.demo){demo=true;D=sample()}}else if(V[location.hash.slice(1)])view=location.hash.slice(1);render();if(d?.role)role=d.role;if(d?.form){form=d.form;draw()}connect()};
+window.claude?.hot?.snapshot(()=>({view,place,per,flt,demo,form,role}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}</script></body></html>
